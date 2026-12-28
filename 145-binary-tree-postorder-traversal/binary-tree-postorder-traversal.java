@@ -14,16 +14,21 @@
  * }
  */
 class Solution {
-     public void postorder(TreeNode root,List<Integer>ans){
-        if(root==null) return;
-        postorder(root.left,ans);
-          postorder(root.right,ans);
-           ans.add(root.val);
-    }
-    
     public List<Integer> postorderTraversal(TreeNode root) {
-         List<Integer> ans = new ArrayList<>();
-        postorder(root,ans);
-        return ans;
+        
+        List<Integer> ret = new ArrayList<>();
+        Stack<TreeNode> st = new Stack<>();
+      if(root!=null)  st.push(root);
+        while(!st.isEmpty()){
+            TreeNode top =st.pop();
+            ret.add(top.val);
+          
+           if(top.left!=null) st.push(top.left);
+             if(top.right!=null) st.push(top.right);
+        }
+        Collections.reverse(ret);
+       
+return ret;
+
     }
 }
